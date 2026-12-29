@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\hypersetup{linkcolor=blue}
+\title{Three copies suffice for metrological activation\\of Bell-diagonal states}
+\author{Nataliya Polikarpova\\[4pt]
+\small Faculty of Physics, M.V. Lomonosov Moscow State University\\
+\small\href{https://orcid.org/0009-0001-4898-207X}{ORCID 0009-0001-4898-207X}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A noisy Bell pair can beat the separable quantum Fisher information
+benchmark only after several copies are processed together. We show
+that three copies suffice whenever any finite number suffices for a
+Bell-diagonal two-qubit state. The proof tracks two harmonic sums,
+one for each commutation parity. A product inequality makes two
+simultaneous bounds stable under concatenation. This reduces the
+unbounded copy number to blocks of lengths four through seven.
+An accompanying integer calculation proves the block bounds on a
+finite cover of the entire relevant probability region.
+\end{abstract}
+
+\section{The activation threshold}
+Let $\rho$ be diagonal in the Bell basis with probabilities
+$q=(a,b_1,b_2,b_3)$. For $n$ copies, Alice holds all first qubits
+and Bob all second qubits. Write $\Delta A$ for the spectral diameter
+of $A$. Following the metrological benchmark of \cite{toth}, set
+\[
+ g_n=\max_{A,B}
+ \frac{F_Q[\rho^{\otimes n},A\otimes I+I\otimes B]}
+ {(\Delta A)^2+(\Delta B)^2},
+\]
+over local Hermitian operators with positive denominator.
+The operators can couple all copies on the same side.
+Activation by copies has been studied in \cite{toth,tr}. Yu
+\cite{yu} asked whether there is a sharp stopping rule for the
+Bell-diagonal family.
+
+\medskip\noindent\textbf{Theorem.}
+For every such $\rho$, if $g_n>1$ for some finite $n$, then $g_3>1$.
+Three is the least uniform copy bound.
+
+\medskip
+We prove the contrapositive. Unused copies can be ignored, so
+$g_3\le1$ implies $g_1,g_2\le1$. Local unitaries allow us to put
+the largest probability at the identity label and sort the other
+three in increasing order. Indeed Pauli translations permute the
+Bell labels transitively, and simultaneous conjugations of the
+Paulis by single-qubit Clifford operations permute the three axes.
+
+If $a\le1/2$, the probability vector is a convex combination of
+permutations of $(1/2,1/2,0,0)$. These are the vertices of the
+capped simplex, since two coordinates strictly inside their bounds
+could be perturbed oppositely. Each vertex is locally equivalent to
+the equal mixture of the two $\Phi^\pm$ states, hence separable.
+All powers are then separable and obey the benchmark by convexity
+of $F_Q$ and the variance bound $(\Delta A)^2/4$ on each side.
+We henceforth assume $a>1/2$.
+
+\section{Two sums for a Pauli word}
+We recall the reduction of Yu \cite[Theorem 2 of the supporting notes]{yu}.
+Use phase-free Pauli multiplication for labels. For a nonidentity
+string $w$, let $\mu_s=\prod_j q_{s_j}$ and let $\chi(s,w)$ be the
+commutation sign of the corresponding Pauli matrices. Then $g_n$
+is the maximum over strings of length $n$ and signs of
+\begin{equation}
+ G_w^\pm=\sum_{\chi(s,w)=\pm1}
+ \frac{(\mu_s-\mu_{sw})^2}{\mu_s+\mu_{sw}},
+ \label{gain}
+\end{equation}
+with zero terms at zero denominator. Indeed, expand $A,B^T$ in
+Paulis with real coefficients $\alpha_w,\beta_w$. In the basis
+$(\sigma_s\otimes I)|\Phi^+\rangle^{\otimes n}$ the transition
+$s\to sw$ has modulus $|\alpha_w+\chi(s,w)\beta_w|$.
+The spectral formula for $F_Q$ gives
+$2\sum_{w,\pm}(\alpha_w\pm\beta_w)^2G_w^\pm$.
+After centering both spectral intervals at zero, Pauli orthogonality
+gives $4\sum_w(\alpha_w^2+\beta_w^2)\le(\Delta A)^2+(\Delta B)^2$.
+This proves the upper bound, and $A=\sigma_w$, $B=\pm\sigma_w^T$
+attain the corresponding ratios. Identity sites sum out of
+\eqref{gain}, so letters below are drawn from $\{1,2,3\}$.
+
+Put $t=2a-1$, $d_i=t+2b_i$ and $D_w=\prod_j d_{w_j}$.
+The mean commutation sign is $D_w$, by independence. Multiplication
+by $w$ preserves parity. With $H(x,y)=2xy/(x+y)$, extended by
+$H(0,0)=0$, define
+\[
+ E_w=\sum_{\chi=+1} H(\mu_s/D_w,\mu_{sw}/D_w),\qquad
+ O_w=\sum_{\chi=-1} H(\mu_s/D_w,\mu_{sw}/D_w).
+\]
+Expanding \eqref{gain} now gives
+\[
+ G_w^+=1+D_w(1-2E_w),\qquad G_w^-=1-D_w(1+2O_w).
+\]
+Only the plus sign can activate the state. Our hypothesis says
+$E_w\ge1/2$ for all words of lengths one to three.
+
+\paragraph{Concatenation.}
+For any nonnegative $x,y,u,v$,
+\[
+ \tfrac12\big[H(xu,yv)+H(xv,yu)\big]\ge H(x,y)H(u,v).
+\]
+For positive entries this follows by convexity of the reciprocal
+at the two denominators, whose sum is $(x+y)(u+v)$.
+Continuity handles zeros. In the second word, exchanging its paired
+labels preserves the parity class. Averaging over that exchange
+before summation gives
+\begin{align}
+ E_{uv}&\ge E_uE_v+O_uO_v,\label{even}\\
+ O_{uv}&\ge E_uO_v+O_uE_v.\label{odd}
+\end{align}
+Call a word admissible if
+\begin{equation}
+ E_w\ge1/2,\qquad E_w+O_w\ge1. \label{cone}
+\end{equation}
+Admissibility is closed under concatenation. The total bound
+multiplies by \eqref{even}--\eqref{odd}. If either even sum is
+at least one, \eqref{even} suffices. Otherwise its right side
+is at least
+\[
+ E_uE_v+(1-E_u)(1-E_v)
+ =\tfrac12+2(E_u-\tfrac12)(E_v-\tfrac12).
+\]
+The second bound in \eqref{cone} is the reason the first can
+be propagated without a loss at each join.
+
+\section{A finite block lemma}
+Call a letter removable if $E_i\ge1$. By \eqref{even}, inserting
+such a letter never decreases the even sum. All sums are invariant
+under permutations of sites.
+
+\medskip\noindent\textbf{Block lemma.}
+Suppose $E_{i^m}\ge1/2$ for each letter $i$ and $m=1,2,3$,
+where $i^m$ means repetition. Every word of length four through
+seven containing no removable letters satisfies \eqref{cone}.
+
+\medskip\noindent\textit{Proof by integer interval bounds.}
+Set $r_i=b_i/t$, so $a/t=1+\sum_i r_i$. For a letter $i$, write
+$x=r_i$ and let $y,z$ be the other two coordinates in cyclic
+order. Its normalized weights, ordered as the two commuting
+labels followed by the two anticommuting labels, are
+\begin{equation}
+ V_i=\frac{(1+x+y+z,\ x,\ y,\ z)}{1+2x}.\label{weights}
+\end{equation}
+The partner operation swaps entries within each pair.
+In particular
+\[
+ E_i=\frac{4x(1+x+y+z)}{(1+2x)(1+2x+y+z)}
+ \le\frac{4x}{1+2x}.
+\]
+Thus $x\ge1/6$ for each coordinate. Also $E_i\ge1$ exactly
+when $(2x-1)(y+z)\ge1$. Since $y+z\ge1/3$, every $x\ge2$
+is removable.
+
+Cover the ordered triples $s_i=\min(r_i,2)$ by boxes $[l,h]$
+starting with $[1/6,2]^3$. For $l_i=2$ discard the letter.
+Otherwise lower bounds on \eqref{weights} are
+\[
+ L_i=\left(
+ \frac{1+h_i+l_j+l_k}{1+2h_i},
+ \frac{l_i}{1+2l_i},
+ \frac{l_j}{1+2h_i},
+ \frac{l_k}{1+2h_i}
+ \right).
+\]
+Here $j,k$ are the cyclic successors. The first entry decreases
+in the letter's own coordinate and increases in both others.
+The bounds apply whenever $r_i\le2$, even if another coordinate
+was clipped. If $r_i>2$ the letter can already be removed.
+When $h_3<2$ no clipping occurs anywhere in the box, so exchanging
+$l,h$ gives upper bounds $U_i$.
+
+Each sum is increasing in the nonnegative weights by monotonicity
+of products and $H$. The following tests therefore certify an
+entire box.
+\begin{enumerate}
+\item When $h_3<2$, discard the box if any upper evaluation
+$E_{i^m}(U)$ for $1\le m\le3$ is below $1/2$.
+\item Omit letters with $l_i=2$ or $E_i(L)\ge1$.
+For all nondecreasing words of lengths four to seven on the
+remaining letters, test both inequalities \eqref{cone} using $L$.
+Accept the box if all tests pass.
+\item Otherwise bisect a coordinate maximizing $h_i/l_i$, breaking
+ties by smallest index. At split point $p$ in coordinate $i$,
+cap all upper endpoints with index $\le i$ at $p$ in the left
+child, and raise all lower endpoints with index $\ge i$ to at
+least $p$ in the right child. Ordering ensures coverage.
+\end{enumerate}
+
+\paragraph{Reproduction.}
+Run \texttt{python3 -I -B verify.py} with Python 3.9 or later.
+Coordinates use units of $1/(6\cdot2^{32})$ with split points
+rounded down. An unsplittable box raises an error.
+The program rounds each weight down for lower tests and up for
+upper tests in units of $1/S$, $S=2^{36}$. For a word of length
+$n$, let $X,Y$ be the products of the corresponding integer
+weights and their partners. The contribution in these same units is
+\[
+ \frac{2XY}{(X+Y)S^{n-1}},
+\]
+rounded in the same direction. All integer denominators are
+positive. For $m$ occurrences of one letter, a label count
+$(c_0,c_1,c_2,c_3)$ has multiplicity $m!/\prod c_j!$ and parity
+$(c_2+c_3)\bmod 2$. The program multiplies these multiplicities
+and adds parities modulo two across letters. This enumerates the
+sums exactly apart from the stated outward rounding.
+
+The run visits 581 nodes to depth 25, excludes 107 leaves and
+certifies 184 leaves, with 19,621 block evaluations including
+tests at internal nodes. No unresolved box remains. This proves
+the lemma. \hfill$\square$
+
+\section{Conclusion and sharpness}
+Remove all removable letters. If at most three sites remain,
+the hypothesis applies directly, with $E_{\varnothing}=1$.
+Otherwise split off groups of four until the last group has
+four to seven sites. The lemma and concatenation give $E_w\ge1/2$
+for the remaining word. Reinsertion preserves this inequality.
+Consequently neither sign in \eqref{gain} can exceed one for any
+finite number of copies.
+
+For sharpness take Yu's example \cite{yu} with visibility $0.62$,
+so $q=(143,19,19,19)/200$. All active letters are equivalent.
+For one, two and three active sites, direct substitution in
+\eqref{gain} gives respectively
+\[
+ \frac{1922}{2025},\qquad \frac{6305121}{6503125},\qquad
+ \frac{93622379591}{91595812500}
+\]
+for the plus sign. Only the third exceeds unity. This completes
+the proof. \hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{toth} G. T\'oth, T. V\'ertesi, P. Horodecki and R. Horodecki,
+\href{https://arxiv.org/abs/1911.02592}{Activating hidden metrological usefulness},
+Phys. Rev. Lett. \textbf{125}, 020402 (2020).
+\bibitem{tr} R. Tr\'enyi et al.,
+\href{https://arxiv.org/abs/2203.05538}{Activation of metrologically useful genuine multipartite entanglement},
+New J. Phys. \textbf{26}, 023034 (2024).
+\bibitem{yu} H.-M. Yu,
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/13161}{Are three copies always enough to make a noisy Bell pair useful for metrology?}
+Physics Commons proposal \#13161,
+\href{https://github.com/hmyuuu/OP/blob/1f76470755e0fb87ae35d3930a0076f1c2e0108d/proposals/op-0078-three-copies-always-enough-make/sources.md}{supporting notes}, Sec.~2.
+\end{thebibliography}
+\end{document}
